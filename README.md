@@ -41,6 +41,12 @@ curl "http://localhost:8080/api/restaurants/nearest?latitude=41.8830&longitude=-
 
 The API returns `404 Not Found` if no restaurant is inside the requested radius. Coordinates are validated: latitude must be from -90 to 90 and longitude from -180 to 180.
 
+To return every restaurant within a radius, ordered nearest first:
+
+```bash
+curl "http://localhost:8080/api/restaurants/nearby?latitude=41.8830&longitude=-87.6440&maxDistanceKm=10"
+```
+
 ## Test
 
 ```bash

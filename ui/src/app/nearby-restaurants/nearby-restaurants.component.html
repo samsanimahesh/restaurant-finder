@@ -1,0 +1,50 @@
+<section id="nearby" class="nearby" aria-labelledby="nearby-title">
+  <div class="eyebrow">Explore nearby</div>
+  <h2 id="nearby-title">Restaurants around you</h2>
+  <p class="intro">See every restaurant in the catalog within your chosen radius, closest first.</p>
+
+  <div class="search-controls">
+    <label for="nearby-radius">Search radius</label>
+    <div class="input-row">
+      <div class="input-wrap">
+        <input
+          id="nearby-radius"
+          name="nearbyRadius"
+          type="number"
+          min="0.1"
+          step="0.5"
+          [(ngModel)]="radiusKm"
+        />
+        <span>km</span>
+      </div>
+      <button type="button" (click)="findNearby()" [disabled]="loading()">
+        {{ loading() ? 'Searching…' : 'Show restaurants' }}
+      </button>
+    </div>
+  </div>
+
+  <div class="feedback" role="status" aria-live="polite">
+    @if (errorMessage()) {
+      <p class="error">{{ errorMessage() }}</p>
+    } @else if (searched() && restaurants().length === 0) {
+      <p>No restaurants found within {{ radiusKm }} km.</p>
+    } @else if (searched()) {
+      <p>{{ restaurants().length }} restaurant{{ restaurants().length === 1 ? '' : 's' }} found</p>
+    }
+  </div>
+
+  @if (restaurants().length > 0) {
+    <ol class="restaurant-list">
+      @for (restaurant of restaurants(); track restaurant.id) {
+        <li>
+          <div class="marker" aria-hidden="true">{{ $index + 1 }}</div>
+          <div class="details">
+            <h3>{{ restaurant.name }}</h3>
+            <p>{{ restaurant.cuisine }} cuisine</p>
+          </div>
+          <strong>{{ restaurant.distanceKm | number: '1.2-2' }} km</strong>
+        </li>
+      }
+    </ol>
+  }
+</section>

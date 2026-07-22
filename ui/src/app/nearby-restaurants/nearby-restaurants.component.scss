@@ -1,0 +1,81 @@
+:host { display: block; width: 100%; height: 100%; }
+
+.nearby {
+  height: 100%;
+  padding: clamp(1.5rem, 5vw, 3rem);
+  border: 1px solid rgba(66, 50, 36, 0.1);
+  border-radius: 1.5rem;
+  background: rgba(255, 255, 255, 0.92);
+  box-shadow: 0 1.5rem 4rem rgba(72, 48, 28, 0.12);
+}
+
+.eyebrow {
+  color: #b5452d;
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+h2 {
+  margin: 0.55rem 0 0.65rem;
+  color: #29221c;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: clamp(2rem, 6vw, 2.8rem);
+  letter-spacing: -0.035em;
+}
+
+.intro { margin: 0 0 1.75rem; color: #6b625b; line-height: 1.55; }
+label { display: block; margin-bottom: 0.5rem; color: #40372f; font-size: 0.9rem; font-weight: 700; }
+.input-row { display: flex; gap: 0.75rem; }
+
+.input-wrap {
+  display: flex;
+  align-items: center;
+  flex: 1;
+  border: 1px solid #d9d0c7;
+  border-radius: 0.75rem;
+  background: white;
+  overflow: hidden;
+
+  &:focus-within { outline: 3px solid rgba(181, 69, 45, 0.18); border-color: #b5452d; }
+  input { min-width: 0; flex: 1; padding: 0.85rem 1rem; border: 0; outline: 0; }
+  span { padding-right: 1rem; color: #766c63; }
+}
+
+button {
+  padding: 0.85rem 1.25rem;
+  border: 0;
+  border-radius: 0.75rem;
+  background: #b5452d;
+  color: white;
+  cursor: pointer;
+  font-weight: 800;
+
+  &:hover:not(:disabled) { background: #963823; }
+  &:disabled { cursor: wait; opacity: 0.65; }
+}
+
+.feedback { min-height: 2.75rem; color: #746960; font-size: 0.88rem; }
+.error { color: #a3291b; }
+.restaurant-list { display: grid; gap: 0.65rem; margin: 0; padding: 0; list-style: none; }
+
+li {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  padding: 1rem;
+  border-radius: 0.9rem;
+  background: #f8ede6;
+
+  .marker { display: grid; place-items: center; width: 2rem; height: 2rem; border-radius: 50%; background: #b5452d; color: white; font-size: 0.8rem; font-weight: 800; }
+  .details { min-width: 0; flex: 1; }
+  h3 { margin: 0 0 0.2rem; color: #30271f; font-family: Georgia, serif; }
+  p { margin: 0; color: #75675d; font-size: 0.9rem; }
+  strong { flex: none; color: #9d3d28; font-size: 0.9rem; }
+}
+
+@media (max-width: 34rem) {
+  .input-row { flex-direction: column; }
+  button { width: 100%; }
+}

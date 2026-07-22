@@ -1,4 +1,6 @@
-<main>
+<app-header [activeView]="activeView()" (viewChange)="showView($event)" />
+<main id="main-content">
+  @if (activeView() === 'nearest') {
   <section class="card" aria-labelledby="page-title">
     <div class="eyebrow">Restaurant finder</div>
     <h1 id="page-title">Find a great meal nearby</h1>
@@ -38,4 +40,8 @@
       </article>
     }
   </section>
+  } @else {
+    <app-nearby-restaurants />
+  }
 </main>
+<app-footer />

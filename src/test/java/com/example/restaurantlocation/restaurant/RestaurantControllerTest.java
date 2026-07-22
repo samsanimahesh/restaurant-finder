@@ -42,4 +42,17 @@ class RestaurantControllerTest {
                         .param("maxDistanceKm", "5"))
                 .andExpect(status().isNotFound());
     }
+
+    @Test
+    void returnsAllNearbyRestaurantsOrderedByDistance() throws Exception {
+        mockMvc.perform(get("/api/restaurants/nearby")
+                        .param("latitude", "41.8830")
+                        .param("longitude", "-87.6440")
+                        .param("maxDistanceKm", "5"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.length()").value(3))
+                .andExpect(jsonPath("$[0].name").value("West Loop Tacos"))
+                .andExpect(jsonPath("$[1].name").value("Lakeview Bistro"))
+                .andExpect(jsonPath("$[2].name").value("River North Pizza"));
+    }
 }

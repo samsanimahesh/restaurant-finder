@@ -2,6 +2,10 @@ import { HttpClient, HttpErrorResponse, HttpParams } from '@angular/common/http'
 import { DecimalPipe } from '@angular/common';
 import { Component, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
+import { NearbyRestaurantsComponent } from './nearby-restaurants/nearby-restaurants.component';
+import { FooterComponent } from './footer/footer.component';
+import { HeaderComponent } from './header/header.component';
+import { RestaurantView } from './header/header.component';
 
 interface NearestRestaurant {
   id: number;
@@ -14,7 +18,7 @@ interface NearestRestaurant {
 
 @Component({
   selector: 'app-root',
-  imports: [DecimalPipe, FormsModule],
+  imports: [DecimalPipe, FormsModule, FooterComponent, HeaderComponent, NearbyRestaurantsComponent],
   templateUrl: './app.component.html',
   styleUrl: './app.component.scss'
 })
@@ -25,6 +29,11 @@ export class AppComponent {
   readonly loading = signal(false);
   readonly status = signal('Ready when you are.');
   readonly restaurant = signal<NearestRestaurant | null>(null);
+  readonly activeView = signal<RestaurantView>('nearest');
+
+  showView(view: RestaurantView): void {
+    this.activeView.set(view);
+  }
 
   findNearest(): void {
     this.restaurant.set(null);

@@ -1,0 +1,24 @@
+<header>
+  <button class="brand" type="button" (click)="viewChange.emit('nearest')" aria-label="Nearby restaurant finder home">
+    <span class="brand-mark" aria-hidden="true">N</span>
+    <span>
+      <strong>Nearby</strong>
+      <small>Restaurant finder</small>
+    </span>
+  </button>
+
+  <nav aria-label="Primary navigation">
+    <button
+      type="button"
+      [class.active]="activeView === 'nearest'"
+      [attr.aria-current]="activeView === 'nearest' ? 'page' : null"
+      (click)="viewChange.emit('nearest')"
+    >Nearest</button>
+    <button
+      type="button"
+      [class.active]="activeView === 'nearby'"
+      [attr.aria-current]="activeView === 'nearby' ? 'page' : null"
+      (click)="viewChange.emit('nearby')"
+    >Explore nearby</button>
+  </nav>
+</header>

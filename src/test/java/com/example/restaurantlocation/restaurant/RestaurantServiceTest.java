@@ -21,6 +21,15 @@ class RestaurantServiceTest {
     }
 
     @Test
+    void returnsNearbyRestaurantsOrderedByDistance() {
+        var results = service.findNearby(41.8830, -87.6440, 5.0);
+
+        assertThat(results).extracting(NearestRestaurantResponse::name)
+                .containsExactly("West Loop Tacos", "Lakeview Bistro", "River North Pizza");
+        assertThat(results).extracting(NearestRestaurantResponse::distanceKm).isSorted();
+    }
+
+    @Test
     void calculatesKnownDistance() {
         assertThat(RestaurantService.distanceKm(41.8781, -87.6298, 40.7128, -74.0060))
                 .isBetween(1140.0, 1150.0);

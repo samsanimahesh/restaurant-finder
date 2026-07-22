@@ -1,6 +1,7 @@
 package com.example.restaurantlocation.restaurant;
 
 import java.util.Comparator;
+import java.util.List;
 import java.util.Optional;
 
 import org.springframework.stereotype.Service;
@@ -20,6 +21,15 @@ public class RestaurantService {
                         restaurant, distanceKm(latitude, longitude, restaurant.latitude(), restaurant.longitude())))
                 .filter(result -> maxDistanceKm == null || result.distanceKm() <= maxDistanceKm)
                 .min(Comparator.comparingDouble(NearestRestaurantResponse::distanceKm));
+    }
+
+    public List<NearestRestaurantResponse> findNearby(double latitude, double longitude, double maxDistanceKm) {
+        return repository.findAll().stream()
+                .map(restaurant -> NearestRestaurantResponse.from(
+                        restaurant, distanceKm(latitude, longitude, restaurant.latitude(), restaurant.longitude())))
+                .filter(result -> result.distanceKm() <= maxDistanceKm)
+                .sorted(Comparator.comparingDouble(NearestRestaurantResponse::distanceKm))
+                .toList();
     }
 
     static double distanceKm(double latitude1, double longitude1, double latitude2, double longitude2) {

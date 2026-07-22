@@ -23,4 +23,15 @@ describe('AppComponent', () => {
     expect(fixture.nativeElement.querySelector('h1').textContent)
       .toContain('Find a great meal nearby');
   });
+
+  it('shows only the selected restaurant view', () => {
+    expect(fixture.nativeElement.querySelector('.card')).toBeTruthy();
+    expect(fixture.nativeElement.querySelector('app-nearby-restaurants')).toBeNull();
+
+    fixture.componentInstance.showView('nearby');
+    fixture.detectChanges();
+
+    expect(fixture.nativeElement.querySelector('.card')).toBeNull();
+    expect(fixture.nativeElement.querySelector('app-nearby-restaurants')).toBeTruthy();
+  });
 });
